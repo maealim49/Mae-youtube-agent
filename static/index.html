@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10172a">
+  <meta name="description" content="MAE anime evreni için Türkçe kısa bölüm ve sosyal medya içerik asistanı.">
+  <title>MAE İçerik Ajanı</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">M</div>
+    <div>
+      <p class="eyebrow">MAE ANİME EVRENİ</p>
+      <h1>İçerik ajanı</h1>
+    </div>
+    <span class="mode-badge">Türkçe · 1 dk</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">FİKİRDEN BÖLÜME</p>
+      <h2>Bir sonraki hikâyeni<br><span>birlikte şekillendirelim.</span></h2>
+      <p>Önce MAE hikâye bilgilerini gir. Ajan bu oturumda verdiğin kanonu korumaya çalışır.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="canon-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">SÜREKLİLİK</p><h2 id="canon-title">MAE hikâye incili</h2></div>
+        <span class="local-note">Bu cihazda saklanır</span>
+      </div>
+      <p class="hint">Depoda henüz anime hikâyesi veya karakter bilgisi yok. Bilinenleri ekle; bilgiler yalnızca bu tarayıcıda tutulur ve üretim isteğiyle yerel sunucuya gönderilir.</p>
+      <label for="characters">Karakterler <span>Her satıra bir karakter adı ve kısa tanım</span></label>
+      <textarea id="characters" rows="3" maxlength="2000" placeholder="Örn. Ada — meraklı ve temkinli bir gezgin"></textarea>
+      <label for="lore">Hikâye ve dünya kanonu <span>Bilinen olaylar, ilişkiler ve evren kuralları</span></label>
+      <textarea id="lore" rows="4" maxlength="4000" placeholder="MAE dünyasına ait onaylanmış bilgileri buraya yaz..."></textarea>
+      <label for="constraints">Korunması gerekenler <span>Değişmemesi gereken karakter veya hikâye ayrıntıları</span></label>
+      <textarea id="constraints" rows="2" maxlength="1000" placeholder="Örn. Karakterler henüz birbirlerinin sırrını bilmiyor."></textarea>
+    </section>
+
+    <section class="panel" aria-labelledby="create-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">YENİ BÖLÜM</p><h2 id="create-title">Fikrini oluştur</h2></div>
+      </div>
+      <label for="concept">Konu veya bölüm fikri <span>Boş bırakıp öneri alabilirsin</span></label>
+      <textarea id="concept" rows="3" maxlength="500" placeholder="Örn. Ada, eski istasyonda kaybolan bir melodinin izini sürüyor..."></textarea>
+      <label for="tone">Anlatım tonu</label>
+      <select id="tone">
+        <option>Sıcakkanlı ve merak uyandırıcı</option>
+        <option>Komik ve enerjik</option>
+        <option>Duygusal ve umutlu</option>
+        <option>Gizemli ve sakin</option>
+        <option>Aksiyonlu ve macera dolu</option>
+      </select>
+      <div class="actions">
+        <button id="ideas-button" class="button secondary" type="button">Fikir öner</button>
+        <button id="generate-button" class="button primary" type="button">1 dakikalık bölümü hazırla</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="ideas" class="ideas" aria-live="polite"></div>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <div class="result-heading">
+        <div><p class="eyebrow">İÇERİK TASLAĞI</p><h2 id="result-title"></h2></div>
+        <button id="download-button" class="button secondary compact" type="button">.md indir</button>
+      </div>
+      <p id="logline" class="logline"></p>
+      <p id="continuity-note" class="continuity-note"></p>
+      <h3>Sahne sahne senaryo ve üretim komutları</h3>
+      <div id="scenes" class="scene-list"></div>
+      <h3>Türkçe seslendirme metni</h3>
+      <pre id="voiceover" class="voiceover"></pre>
+      <h3>Sosyal medya metinleri</h3>
+      <div id="social" class="social-grid"></div>
+    </section>
+    <p class="disclaimer">Bu araç metin taslağı üretir; video oluşturmaz ve hiçbir platformda paylaşım yapmaz.</p>
+  </main>
+  <footer>MAE İçerik Ajanı <span>·</span> Ücretsiz şablon modu</footer>
+</body>
+</html>
