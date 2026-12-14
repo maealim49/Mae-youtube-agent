@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10172a">
+  <meta name="description" content="MAE anime evreni için Türkçe kısa bölüm ve sosyal medya içerik asistanı.">
+  <title>MAE İçerik Ajanı</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">M</div>
+    <div>
+      <p class="eyebrow">MAE ANİME EVRENİ</p>
+      <h1>İçerik ajanı</h1>
+    </div>
+    <span class="mode-badge">Türkçe · 1 dk</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">FİKİRDEN BÖLÜME</p>
+      <h2>Gölgelerin Uyanışı<br><span>yeni bölüme hazır.</span></h2>
+      <p>MAE karakterleri ve hikâye kuralları hazır. İstersen fikir yaz; boş bırakırsan Kael'in hikâyesi otomatik devam eder.</p>
+    </section>
+
+    <details class="advanced-settings">
+      <summary>Hikâye ayarları (isteğe bağlı)</summary>
+    <section class="panel" aria-labelledby="canon-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">SÜREKLİLİK</p><h2 id="canon-title">MAE hikâye incili</h2></div>
+        <span class="local-note">Bu cihazda saklanır</span>
+      </div>
+      <p class="hint">Depoda henüz anime hikâyesi veya karakter bilgisi yok. Bilinenleri ekle; bilgiler yalnızca bu tarayıcıda tutulur ve üretim isteğiyle yerel sunucuya gönderilir.</p>
+      <label for="characters">Karakterler <span>Her satıra bir karakter adı ve kısa tanım</span></label>
+      <textarea id="characters" rows="3" maxlength="2000" placeholder="Karakter bilgileri otomatik hazır gelir...">Kael — beyaz saçlı, bordo pelerinli kılıç ustası.
+Gölge Lordu — ana düşman, karanlığın hükümdarı.</textarea>
+      <label for="lore">Hikâye ve dünya kanonu <span>Bilinen olaylar, ilişkiler ve evren kuralları</span></label>
+      <textarea id="lore" rows="4" maxlength="4000" placeholder="MAE dünyasına ait onaylanmış bilgileri buraya yaz...">Gölgelerin Uyanışı evreni. Kael'in Gölge Lordu ile mücadelesi ana hikâyedir. Ciddi, epik ve sinematik karanlık anime anlatımı.</textarea>
+      <label for="constraints">Korunması gerekenler <span>Değişmemesi gereken karakter veya hikâye ayrıntıları</span></label>
+      <textarea id="constraints" rows="2" maxlength="1000" placeholder="Örn. Karakterler henüz birbirlerinin sırrını bilmiyor...">Kael'in beyaz saçları, bordo pelerini ve kılıcı değişmeyecek. Gölge Lordu ana düşman olarak kalacak. Önceden onaylanmamış karakter geçmişi veya güç ekleme.</textarea>
+    </section>
+    </details>
+
+    <section class="panel" aria-labelledby="create-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">YENİ BÖLÜM</p><h2 id="create-title">Fikrini oluştur</h2></div>
+      </div>
+      <label for="concept">Bölüm fikri <span>İsteğe bağlı — boş bırakabilirsin</span></label>
+      <textarea id="concept" rows="3" maxlength="500" placeholder="Örn. Ada, eski istasyonda kaybolan bir melodinin izini sürüyor..."></textarea>
+      <label for="tone">Anlatım tonu</label>
+      <select id="tone">
+        <option selected>Karanlık, epik ve sinematik</option>\n        <option>Sıcakkanlı ve merak uyandırıcı</option>
+        <option>Komik ve enerjik</option>
+        <option>Duygusal ve umutlu</option>
+        <option>Gizemli ve sakin</option>
+        <option>Aksiyonlu ve macera dolu</option>
+      </select>
+      <div class="actions">
+        <button id="ideas-button" class="button secondary" type="button">Fikir öner</button>
+        <button id="generate-button" class="button primary" type="button">Yeni Bölüm Üret</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="ideas" class="ideas" aria-live="polite"></div>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <div class="result-heading">
+        <div><p class="eyebrow">İÇERİK TASLAĞI</p><h2 id="result-title"></h2></div>
+        <button id="download-button" class="button secondary compact" type="button">.md indir</button>
+      </div>
+      <p id="logline" class="logline"></p>
+      <p id="continuity-note" class="continuity-note"></p>
+      <section id="agent-report" class="agent-report" hidden aria-live="polite">
+        <h3>MAE yardımcı ajan kontrolü</h3>
+        <div id="agent-stages" class="agent-stages"></div>
+        <p id="agent-quality" class="continuity-note"></p>
+        <p id="agent-capabilities" class="hint"></p>
+      </section>
+      <h3>Sahne sahne senaryo ve üretim komutları</h3>
+      <div id="scenes" class="scene-list"></div>
+      <h3>Türkçe seslendirme metni</h3>
+      <pre id="voiceover" class="voiceover"></pre>
+      <h3>Sosyal medya metinleri</h3>
+      <div id="social" class="social-grid"></div>
+    </section>
+    <p class="disclaimer">MAE yardımcı ajanları senaryo, sahne komutları, ses metni ve kalite kontrolünü birlikte yürütür. Bu sürüm henüz gerçek video/ses üretmez veya sosyal medyada otomatik paylaşım yapmaz. Ücretsiz şablon modu yaratıcı yapay zekâ değildir.</p>
+  </main>
+  <footer>MAE İçerik Ajanı <span>·</span> Ücretsiz şablon modu</footer>
+</body>
+</html>
